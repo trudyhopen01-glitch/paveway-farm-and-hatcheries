@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Paveway Farm & Hatcheries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav id="navbar">
+  <a class="nav-logo" href="#" onclick="showPage('home')">Paveway <span>Farm</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home'); closeMenu()">Home</a></li>
+    <li><a onclick="showPage('about'); closeMenu()">About</a></li>
+    <li><a onclick="showPage('breeds'); closeMenu()">Breeds</a></li>
+    <li><a onclick="showPage('services'); closeMenu()">Hatching Services</a></li>
+    <li><a class="nav-cta" onclick="showPage('contact'); closeMenu()">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Established Hatchery · Uganda</div>
+      <h1 class="hero-title">Paveway <em>Farm</em><br>& Hatcheries</h1>
+      <p class="hero-sub">Reliable day-old chicks and professional incubation services — backed by engineering expertise and decades of hands-on experience.</p>
+      <div class="hero-hatch-date">
+        <span class="hatch-label">Next Hatch</span>
+        <span class="hatch-value" id="nextHatchDate">Loading…</span>
+      </div>
+      <div class="hero-breeds">
+        <span class="breed-chip">🐥 Broilers</span>
+        <span class="breed-chip">🥚 Layers</span>
+        <span class="breed-chip">🐓 Kuroiler</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-whatsapp" href="https://wa.me/256700000000" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Contact on WhatsApp
+        </a>
+        <span class="btn-outline" onclick="showPage('services')">Our Services →</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-inner">
+        <svg width="340" height="340" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.18">
+          <circle cx="170" cy="170" r="165" stroke="#C8922A" stroke-width="1.5" stroke-dasharray="8 6"/>
+          <circle cx="170" cy="170" r="120" stroke="#C8922A" stroke-width="1" stroke-dasharray="4 8"/>
+          <circle cx="170" cy="170" r="75" stroke="#C8922A" stroke-width="1.5"/>
+          <line x1="5" y1="170" x2="335" y2="170" stroke="#C8922A" stroke-width="1" stroke-dasharray="4 8"/>
+          <line x1="170" y1="5" x2="170" y2="335" stroke="#C8922A" stroke-width="1" stroke-dasharray="4 8"/>
+          <circle cx="170" cy="170" r="8" fill="#C8922A"/>
+          <circle cx="170" cy="50" r="5" fill="#C8922A" opacity="0.5"/>
+          <circle cx="170" cy="290" r="5" fill="#C8922A" opacity="0.5"/>
+          <circle cx="50" cy="170" r="5" fill="#C8922A" opacity="0.5"/>
+          <circle cx="290" cy="170" r="5" fill="#C8922A" opacity="0.5"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip reveal">
+    <div class="stat-item"><div class="stat-num">21<span>d</span></div><div class="stat-label">Hatch Cycle</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Premium Breeds</div></div>
+    <div class="stat-item"><div class="stat-num">High</div><div class="stat-label">Hatch Rate</div></div>
+    <div class="stat-item"><div class="stat-num">1st</div><div class="stat-label">In the Region</div></div>
+  </div>
+
+  <section class="section">
+    <div class="section-eyebrow">Why choose us</div>
+    <h2 class="section-title">Built on expertise.<br>Trusted by farmers.</h2>
+    <p class="section-sub">Paveway Farm combines engineering precision with deep agricultural knowledge to deliver day-old chicks and incubation services you can count on.</p>
+    <div class="features-grid reveal">
+      <div class="feature-card">
+        <span class="feature-icon">⚙️</span>
+        <div class="feature-title">Engineering-Grade Incubation</div>
+        <p class="feature-text">Founded and managed by an experienced engineer. Temperature and humidity are maintained under strict technical protocols for maximum hatch rates.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🐣</span>
+        <div class="feature-title">Healthy Day-Old Chicks</div>
+        <p class="feature-text">All chicks are from quality parent stock and carefully monitored through incubation. We supply broilers, layers, and hardy Kuroiler breeds.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🤝</span>
+        <div class="feature-title">Trusted Regional Resource</div>
+        <p class="feature-text">Other hatcheries in the area consult us when technical issues arise. Our reputation is built on results, not promises.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner reveal">
+    <div class="cta-banner-text">
+      <div class="cta-banner-title">Ready to order or book incubation?</div>
+      <div class="cta-banner-sub">Get in touch today — we'll help you plan your next batch.</div>
+    </div>
+    <div class="cta-banner-actions">
+      <a class="btn-whatsapp" href="https://wa.me/256700000000" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Us
+      </a>
+      <span class="btn-outline" onclick="showPage('contact')" style="border-color:rgba(249,244,236,0.3); color:var(--cream);">View Contact Info</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <section class="about-hero">
+    <div class="about-hero-text">
+      <div class="about-eyebrow">Our Story</div>
+      <h1 class="about-hero-title">One of the <em>earliest</em><br>hatcheries in the region.</h1>
+      <p class="about-hero-sub">Founded and managed by an experienced engineer with years of hands-on expertise in poultry incubation and hatchery management — Paveway Farm is where technical precision meets agricultural tradition.</p>
+    </div>
+    <div class="about-credentials">
+      <div class="credential-card">
+        <div class="credential-icon">🏗️</div>
+        <div>
+          <div class="credential-title">Engineering Background</div>
+          <div class="credential-text">Our founder's engineering expertise directly informs how the hatchery is designed, maintained, and operated — with reliability built in from day one.</div>
+        </div>
+      </div>
+      <div class="credential-card">
+        <div class="credential-icon">🌡️</div>
+        <div>
+          <div class="credential-title">Controlled Environment</div>
+          <div class="credential-text">Incubation is carried out under precisely controlled temperature and humidity conditions, backed by technical monitoring and regular calibration.</div>
+        </div>
+      </div>
+      <div class="credential-card">
+        <div class="credential-icon">📞</div>
+        <div>
+          <div class="credential-title">Regional Consultation Hub</div>
+          <div class="credential-text">When other hatcheries in the area encounter technical problems, they call Paveway Farm. That reputation speaks for itself.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-story">
+    <div class="section-eyebrow">Our mission</div>
+    <h2 class="section-title">Quality chicks.<br>Reliable service. Every hatch.</h2>
+    <div class="about-story-grid reveal">
+      <div class="story-text">
+        <p>Paveway Farm and Hatcheries is one of the earliest hatcheries established in our region. From the very beginning, the farm was built differently — by an engineer who brought a structured, technical approach to a field that often relies solely on tradition.</p>
+        <p>That engineering mindset means nothing is left to guesswork. Incubators are calibrated with precision instruments. Temperature and humidity logs are maintained. Hatch cycles are tracked and continuously improved.</p>
+        <p>Over the years, Paveway Farm has expanded its services to include a full hatching service for farmers who bring their own fertile eggs.</p>
+        <div class="story-highlight">
+          <p>"Many hatcheries in the area consult Paveway Farm when technical issues arise — a testament to the trust this operation has built over decades of reliable service."</p>
+        </div>
+      </div>
+      <div class="story-aside">
+        <div class="aside-card">
+          <div class="aside-card-num">21</div>
+          <div class="aside-card-label">Days per hatch cycle</div>
+          <div class="aside-card-text">From setting eggs to healthy day-old chicks, our 21-day cycle is precisely managed for optimal hatch rates.</div>
+        </div>
+        <div class="aside-card">
+          <div class="aside-card-num">3</div>
+          <div class="aside-card-label">Breeds available</div>
+          <div class="aside-card-text">Broilers for meat, Layers for eggs, and Kuroiler — hardy birds suited for rural environments.</div>
+        </div>
+        <div class="aside-card">
+          <div class="aside-card-num">#1</div>
+          <div class="aside-card-label">Among earliest in the region</div>
+          <div class="aside-card-text">Paveway Farm's longevity is a product of doing things right — consistently, hatch after hatch.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BREEDS -->
+<div class="page" id="page-breeds">
+  <section class="breeds-hero">
+    <div class="breeds-hero-eyebrow">Our Poultry</div>
+    <h1 class="breeds-hero-title">Premium Breeds,<br>Proven Performance</h1>
+    <p class="breeds-hero-sub">All chicks are sourced from quality parent stock and incubated under controlled conditions at our hatchery.</p>
+  </section>
+
+  <section class="breeds-section">
+    <div class="section-eyebrow">Available breeds</div>
+    <h2 class="section-title">Choose the right bird<br>for your operation.</h2>
+    <p class="section-sub">Whether you're running a commercial farm or a rural household flock, we have the right breed for your goals and environment.</p>
+
+    <div class="breed-cards reveal">
+      <div class="breed-card">
+        <div class="breed-icon-wrap">🐥</div>
+        <div class="breed-body">
+          <div class="breed-tagline">Meat Production</div>
+          <div class="breed-name">Broiler Chicks</div>
+          <p class="breed-desc">Fast-growing birds ideal for commercial and small-scale meat production. Broilers are bred specifically for rapid weight gain, feed efficiency, and tender meat quality.</p>
+        </div>
+        <div class="breed-specs">
+          <div class="breed-spec"><div class="spec-val">6–8 wks</div><div class="spec-key">Market Ready</div></div>
+          <div class="breed-spec"><div class="spec-val">High FCR</div><div class="spec-key">Feed Efficiency</div></div>
+          <div class="breed-spec"><div class="spec-val">2–3 kg</div><div class="spec-key">Avg. Live Weight</div></div>
+        </div>
+      </div>
+      <div class="breed-card">
+        <div class="breed-icon-wrap">🥚</div>
+        <div class="breed-body">
+          <div class="breed-tagline">Egg Production</div>
+          <div class="breed-name">Layer Chicks</div>
+          <p class="breed-desc">Strong egg-producing birds suitable for commercial egg farming and household supply. Selected for high productivity, early lay onset, and good feed-to-egg conversion rates.</p>
+        </div>
+        <div class="breed-specs">
+          <div class="breed-spec"><div class="spec-val">250–300</div><div class="spec-key">Eggs/Year</div></div>
+          <div class="breed-spec"><div class="spec-val">18–20 wks</div><div class="spec-key">Lay Onset</div></div>
+          <div class="breed-spec"><div class="spec-val">2+ yrs</div><div class="spec-key">Productive Life</div></div>
+        </div>
+      </div>
+      <div class="breed-card">
+        <div class="breed-icon-wrap">🐓</div>
+        <div class="breed-body">
+          <div class="breed-tagline">Rural &amp; Hardy</div>
+          <div class="breed-name">Kuroiler / Improved Local</div>
+          <p class="breed-desc">Hardy, dual-purpose birds suited for rural environments with limited inputs. Kuroilers thrive under free-range conditions and are disease-resistant and well-adapted to local African climates.</p>
+        </div>
+        <div class="breed-specs">
+          <div class="breed-spec"><div class="spec-val">Dual</div><div class="spec-key">Purpose</div></div>
+          <div class="breed-spec"><div class="spec-val">High</div><div class="spec-key">Disease Resistance</div></div>
+          <div class="breed-spec"><div class="spec-val">Free-range</div><div class="spec-key">Compatible</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="breeds-cta reveal">
+      <div>
+        <div class="breeds-cta-title">Ready to order day-old chicks?</div>
+        <div class="breeds-cta-sub">Contact us to check availability and schedule your order around the next hatch.</div>
+      </div>
+      <a class="btn-whatsapp" href="https://wa.me/256700000000" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order via WhatsApp
+      </a>
+    </div>
+  </section>
+</div>
+
+<!-- HATCHING SERVICES -->
+<div class="page" id="page-services">
+  <section class="services-hero">
+    <div class="services-hero-eyebrow">Professional Incubation</div>
+    <h1 class="services-hero-title">Bring Your Eggs.<br>We Handle the Rest.</h1>
+    <p class="services-hero-sub">Farmers can entrust their fertile eggs to our professionally managed incubation facility for a reliable, high-yield 21-day hatch.</p>
+  </section>
+
+  <section class="process-section">
+    <div class="section-eyebrow">How it works</div>
+    <h2 class="section-title">A simple, transparent process.</h2>
+    <div class="process-steps reveal">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Book Your Slot</div>
+        <p class="step-text">Contact us via phone or WhatsApp to reserve space in our next incubation cycle. We'll confirm availability and pricing.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Drop Off Eggs</div>
+        <p class="step-text">Bring your fertile eggs to the farm on the agreed date. Eggs are inspected and carefully placed in our incubators.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">21-Day Incubation</div>
+        <p class="step-text">We monitor temperature, humidity, and egg turning throughout the full 21-day cycle. You'll receive a progress update near hatch day.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Collect Chicks</div>
+        <p class="step-text">On hatch day, collect your healthy day-old chicks ready for brooding. We provide basic guidance for getting started.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-details">
+    <div class="section-eyebrow">Service details</div>
+    <h2 class="section-title">What we offer.</h2>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-card-icon">🌡️</div>
+        <div class="service-card-title">Controlled Incubation Environment</div>
+        <p class="service-card-text">All eggs are incubated under rigorously controlled temperature and humidity conditions. Our incubators are calibrated and monitored by an engineer with deep technical expertise in hatchery systems.</p>
+        <div class="service-card-note">Temp: 37.5°C · Humidity: 55–65% · Auto-turning included</div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon">📅</div>
+        <div class="service-card-title">Scheduled Hatch Cycles</div>
+        <p class="service-card-text">We run regular incubation cycles throughout the year. Farmers can plan ahead and book in advance. Contact us to learn the schedule for upcoming hatch dates and available capacity.</p>
+        <div class="service-card-note">Hatch cycle: 21 days · Booking required in advance</div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon">🐣</div>
+        <div class="service-card-title">Day-Old Chick Supply</div>
+        <p class="service-card-text">In addition to contract incubation, we sell day-old chicks directly from our own flock. Available breeds include Broilers, Layers, and Kuroiler. Volume discounts available for larger orders.</p>
+        <div class="service-card-note">Broilers · Layers · Kuroiler · Bulk orders welcome</div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon">📞</div>
+        <div class="service-card-title">Expert Consultation</div>
+        <p class="service-card-text">Our founder's engineering background means we're often consulted by other hatcheries in the region. We're happy to offer guidance on incubation challenges, equipment, and flock management.</p>
+        <div class="service-card-note">Available to existing and potential customers</div>
+      </div>
+    </div>
+
+    <div class="services-booking-cta reveal">
+      <div class="booking-cta-inner">
+        <div class="booking-cta-eyebrow">Get started</div>
+        <div class="booking-cta-title">Book your incubation slot today.</div>
+        <div class="booking-cta-sub">Contact us for pricing and availability. Slots fill up fast around planting and harvest seasons.</div>
+      </div>
+      <a class="btn-whatsapp" href="https://wa.me/256700000000" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Book via WhatsApp
+      </a>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <section class="contact-hero">
+    <div class="contact-hero-eyebrow">Get in touch</div>
+    <h1 class="contact-hero-title">We'd love to hear from you.</h1>
+    <p class="contact-hero-sub">Whether you're ordering chicks, booking incubation, or just asking a question — reach out via WhatsApp or phone. We respond promptly.</p>
+  </section>
+
+  <section class="contact-section">
+    <div class="section-eyebrow">Contact details</div>
+    <h2 class="section-title">Find us. Reach us.</h2>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <a class="wa-big" href="https://wa.me/256700000000" target="_blank">
+          <div class="wa-big-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <div>
+            <div class="wa-big-title">Chat on WhatsApp</div>
+            <div class="wa-big-sub">+256 700 000 000 · Tap to start a conversation</div>
+          </div>
+        </a>
+        <div class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div>
+            <div class="contact-card-label">Phone</div>
+            <div class="contact-card-value">+256 700 000 000</div>
+            <div class="contact-card-sub">Available during business hours</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <div>
+            <div class="contact-card-label">Location</div>
+            <div class="contact-card-value">Paveway Farm and Hatcheries</div>
+            <div class="contact-card-sub">District / Trading Centre, Uganda<br>Ask for exact directions via WhatsApp</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🕐</div>
+          <div>
+            <div class="contact-card-label">Operating Hours</div>
+            <div class="contact-card-value">Mon – Sat: 7:00 AM – 6:00 PM</div>
+            <div class="contact-card-sub">Hatch days may vary — call ahead</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="map-embed">
+          <div class="map-placeholder">
+            <div class="map-icon">🗺️</div>
+            <p>Replace this with a Google Maps iframe using your farm's embed URL.</p>
+            <div class="map-pin-label">📍 Paveway Farm &amp; Hatcheries</div>
+            <div class="map-sub">Contact us for exact directions</div>
+          </div>
+        </div>
+        <div class="quick-enquiry">
+          <div class="quick-enquiry-title">Quick enquiry topics</div>
+          <div class="enquiry-chips">
+            <a class="enquiry-chip" href="https://wa.me/256700000000?text=Hello,%20I%20want%20to%20order%20Broiler%20chicks" target="_blank">🐥 Order Broiler chicks</a>
+            <a class="enquiry-chip" href="https://wa.me/256700000000?text=Hello,%20I%20want%20to%20order%20Layer%20chicks" target="_blank">🥚 Order Layer chicks</a>
+            <a class="enquiry-chip" href="https://wa.me/256700000000?text=Hello,%20I%20want%20to%20order%20Kuroiler%20chicks" target="_blank">🐓 Order Kuroiler chicks</a>
+            <a class="enquiry-chip" href="https://wa.me/256700000000?text=Hello,%20I%20want%20to%20book%20incubation%20services" target="_blank">🌡️ Book incubation</a>
+            <a class="enquiry-chip" href="https://wa.me/256700000000?text=Hello,%20I%20have%20a%20question%20about%20your%20hatchery" target="_blank">❓ Ask a question</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Paveway <span>Farm</span> &amp; Hatcheries</div>
+      <p class="footer-brand-text">One of the earliest hatcheries in the region — combining engineering precision with deep agricultural experience to deliver reliable day-old chicks and professional incubation services.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('about')">About</a></li>
+        <li><a onclick="showPage('breeds')">Breeds</a></li>
+        <li><a onclick="showPage('services')">Hatching Services</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/256700000000" target="_blank">WhatsApp: +256 700 000 000</a></li>
+        <li><a href="tel:+256700000000">Phone: +256 700 000 000</a></li>
+        <li><a>Uganda</a></li>
+      </ul>
+      <a class="footer-wa-btn" href="https://wa.me/256700000000" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Paveway Farm &amp; Hatcheries. All rights reserved.</div>
+    <div class="footer-tagline">Reliable Chicks · Proven Expertise · Uganda</div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
